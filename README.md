@@ -19,7 +19,8 @@ An offline **PDF toolkit and image-to-PDF converter** built with Kotlin and Jetp
 - **Share, Rename & Delete:** Open, share, rename, or delete PDFs safely using `MediaStore` and scoped `FileProvider` URIs across Home, Files, and Search views.
 - **Settings & Info:** View build details, app information, persistent folder storage link controls, and source links.
 - **Persistent Folder Storage:** PDFs save to `Download/ImageToPdf` by default, and linking `Download/ImageToPdf` (from the Home card, Files toolbar, or Settings) preserves full access to previously generated PDFs across new APK builds, signing key changes, and reinstalls.
-- **Offline-First & Hardened:** Zero internet dependency (`android:usesCleartextTraffic="false"`), canonical file-path confinement, and R8 code minification and resource shrinking enabled for release builds.
+- **App Updates:** Checks GitHub at startup and from Settings. You can read release notes, download the APK, and confirm installation in Android. Compatible updates replace the app in place and preserve preferences, favorites, and linked storage access.
+- **Offline-First & Hardened:** PDF tools work offline. Update checks and downloads use HTTPS. Canonical file-path confinement and R8 code minification and resource shrinking are enabled for release builds.
 
 ---
 
@@ -158,6 +159,8 @@ cd imagetopdf
 # Install debug build on a connected device
 ./gradlew installDebug
 ```
+
+To publish an in-app update, increase both `versionCode` and `versionName`, use the same release signing key, and tag the commit `v<versionName>`. The release workflow publishes the matching `image-to-pdf-<versionName>.apk` on GitHub.
 
 ---
 
