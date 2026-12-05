@@ -181,7 +181,7 @@ object PdfConverter {
         canvas.drawBitmap(bitmap, null, destRect, Paint(Paint.FILTER_BITMAP_FLAG))
     }
 
-    private fun decodeSampledBitmap(context: Context, uri: Uri): Bitmap? {
+    internal fun decodeSampledBitmap(context: Context, uri: Uri): Bitmap? {
         return try {
             val boundsOptions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.contentResolver.openInputStream(uri)?.use { stream ->

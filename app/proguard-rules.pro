@@ -21,3 +21,7 @@
 #-renamesourcefileattribute SourceFile
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# Page editing copies embedded JPEG 2000 streams without using PDFBox's optional codec.
+-dontwarn com.gemalto.jp2.JP2Decoder
+-dontwarn com.gemalto.jp2.JP2Encoder

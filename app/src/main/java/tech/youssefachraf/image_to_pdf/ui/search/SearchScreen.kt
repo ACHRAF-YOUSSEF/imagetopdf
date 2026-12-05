@@ -48,11 +48,13 @@ import tech.youssefachraf.image_to_pdf.ui.theme.DarkCard
 import tech.youssefachraf.image_to_pdf.ui.theme.PrimaryText
 import tech.youssefachraf.image_to_pdf.ui.theme.SecondaryText
 import tech.youssefachraf.image_to_pdf.viewmodel.HomeViewModel
+import tech.youssefachraf.image_to_pdf.utils.PdfFileInfo
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
     homeViewModel: HomeViewModel,
+    onEditPdf: (PdfFileInfo) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
@@ -155,6 +157,7 @@ fun SearchScreen(
                         },
                         onDelete = { homeViewModel.deletePdf(pdf.uri) },
                         onOpen = { openPdf(context, pdf.uri) },
+                        onEdit = { onEditPdf(pdf) },
                         isFavorite = FavoritesRepository.isFavorite(pdf, uiState.favoriteUris),
                         onToggleFavorite = { homeViewModel.toggleFavorite(pdf.uri, pdf.name) },
                         appContext = context,
