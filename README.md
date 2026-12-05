@@ -1,40 +1,44 @@
-# 📄 Image to PDF Converter (Jetpack Compose)
+# Image to PDF Converter (Jetpack Compose)
 
-A sleek, offline **image-to-PDF converter** built entirely with Kotlin and Jetpack Compose. Featuring a polished **dark-themed UI with blue accents**, the app lets you pick images, reorder pages with drag-and-drop, preview them full-screen, and generate perfectly formatted A4 PDFs — all saved straight to your Downloads folder.
-
----
-
-## ✨ Features
-
-- **🖼️ Image to PDF:** Select multiple images from your gallery and convert them into a single, clean PDF document.
-- **🔀 Drag & Drop Reorder:** A dedicated preview screen lets you rearrange pages before generating — drag the handles.
-- **🔍 Full-Screen Preview:** Tap any image in the reorder list to view it full-screen with pinch-to-zoom.
-- **📝 Custom Naming:** Name your PDF before saving, with smart conflict resolution (overwrite or auto-increment).
-- **📂 Recent PDFs:** Browse all your generated PDFs with thumbnail previews, page counts, dates, and file sizes.
-- **🔎 Search & Filter:** Instantly find any PDF by name with real-time search.
-- **📤 Share & Manage:** Share, rename, delete, or open any PDF directly from the app.
-- **⚙️ Settings:** View build info, about page, and links to the source code.
-- **🚀 Offline-First:** No internet required — everything runs locally on your device.
+An offline **PDF toolkit and image-to-PDF converter** built with Kotlin and Jetpack Compose. Featuring a **dark-themed Material 3 UI with blue accents**, the app lets you convert images, scan documents with CameraX, import, compress, merge, split, and export PDFs, and convert DOCX or plain text files — all processed and stored locally on your device.
 
 ---
 
-## 🚀 Tech Stack
+## Features
+
+- **Image to PDF & Reorder:** Pick multiple images from your gallery, preview full-screen with pinch-to-zoom, drag to reorder pages, select `A4`, `Letter`, or `Fit Image` page sizes, and save with custom naming and overwrite or auto-increment conflict handling.
+- **Smart Scan (CameraX):** Capture document pages with flash and lens toggles, an A4 alignment overlay, gallery fallback, EXIF orientation correction, and local image filters (`Original`, `Magic Contrast`, `Crisp B&W`) before sending scans straight to reorder and export.
+- **Import PDF:** Bring existing PDF documents into the app via the system picker and manage them alongside generated files.
+- **Compress PDF:** Reduce PDF file sizes locally across three quality presets (`Low`, `Balanced`, `Extreme`) with byte-savings reporting.
+- **Merge PDF:** Combine multiple PDFs in a customizable drag-and-drop sequence.
+- **Split & Extract PDF:** Select individual page thumbnails or enter page range expressions (for example, `1-3, 5`) to extract a single combined PDF or split into separate files.
+- **PDF to JPG:** Export selected or all PDF pages to `Pictures/ImageToPdf` in `Standard` or `HD` resolution and share exported images directly.
+- **DOCX to PDF:** Convert Word `.docx` files offline (headings, paragraphs, lists, tables, and embedded images) using `ZipInputStream`, `XmlPullParser`, and `StaticLayout` pagination without heavy desktop JVM dependencies.
+- **Text to PDF:** Turn plain text notes or documents into paginated `A4` or `Letter` PDFs.
+- **Favorites, Search & Sort:** Star favorite PDFs (persisted with DataStore Preferences), filter by favorites, search in real time across files, and sort by date, name, or size.
+- **Share, Rename & Delete:** Open, share, rename, or delete PDFs safely using `MediaStore` and scoped `FileProvider` URIs across Home, Files, and Search views.
+- **Settings & Info:** View build details, app information, persistent folder storage link controls, and source links.
+- **Persistent Folder Storage:** PDFs save to `Download/ImageToPdf` by default, and linking `Download/ImageToPdf` (from the Home card, Files toolbar, or Settings) preserves full access to previously generated PDFs across new APK builds, signing key changes, and reinstalls.
+- **Offline-First & Hardened:** Zero internet dependency (`android:usesCleartextTraffic="false"`), canonical file-path confinement, and R8 code minification and resource shrinking enabled for release builds.
+
+---
+
+## Tech Stack
 
 - **Language:** [Kotlin](https://kotlinlang.org/)
 - **UI Framework:** [Jetpack Compose](https://developer.android.com/jetpack/compose) + [Material 3](https://m3.material.io/)
-- **PDF Generation:** [PdfDocument API](https://developer.android.com/reference/android/graphics/pdf/PdfDocument)
-- **PDF Thumbnails:** [PdfRenderer](https://developer.android.com/reference/android/graphics/pdf/PdfRenderer)
-- **Image Loading:** [Coil](https://coil-kt.github.io/coil/) (`AsyncImage`)
-- **Drag & Drop:** [Reorderable](https://github.com/Calvin-LL/Reorderable) (LazyList)
-- **State Management:** [StateFlow](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow) & ViewModel
-- **Architecture:** MVVM (Model-View-ViewModel)
-- **Navigation:** [Navigation Compose](https://developer.android.com/jetpack/compose/navigation)
-- **Storage:** [MediaStore](https://developer.android.com/reference/android/provider/MediaStore) (Android 10+) / Downloads directory (older)
-- **Min SDK:** 26 · **Target SDK:** 34
+- **Camera & Enhancement:** [CameraX](https://developer.android.com/training/camerax) + [AndroidX ExifInterface](https://developer.android.com/jetpack/androidx/releases/exifinterface)
+- **PDF Generation & Rendering:** [PdfDocument](https://developer.android.com/reference/android/graphics/pdf/PdfDocument) & [PdfRenderer](https://developer.android.com/reference/android/graphics/pdf/PdfRenderer)
+- **DOCX Parsing:** [XmlPullParser](https://developer.android.com/reference/org/xmlpull/v1/XmlPullParser) + `ZipInputStream` + `StaticLayout`
+- **Persistence & Media:** [DataStore Preferences](https://developer.android.com/topic/libraries/architecture/datastore), [MediaStore](https://developer.android.com/reference/android/provider/MediaStore) (Android 10+), `FileProvider`
+- **Image Loading & Drag-and-Drop:** [Coil](https://coil-kt.github.io/coil/) & [Reorderable](https://github.com/Calvin-LL/Reorderable)
+- **Architecture & Navigation:** MVVM (`StateFlow` + `ViewModel`) & [Navigation Compose](https://developer.android.com/jetpack/compose/navigation)
+- **Testing & Code Quality:** JUnit 4, Robolectric, Android Lint, JaCoCo, and SonarQube
+- **Min SDK:** 26 · **Target SDK:** 35
 
 ---
 
-## 🎨 Design System
+## Design System
 
 | Token              | Value       |
 |--------------------|-------------|
@@ -44,48 +48,69 @@ A sleek, offline **image-to-PDF converter** built entirely with Kotlin and Jetpa
 | Secondary Text     | `#8B949E`   |
 | Accent (Blue)      | `#2F81F7`   |
 | PDF Badge (Red)    | `#E74C3C`   |
-| Corner Radius      | 12 – 16 dp  |
+| Corner Radius      | 12 - 16 dp  |
 
 Dark-only theme with clean sans-serif typography.
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 tech.youssefachraf.image_to_pdf/
 ├── MainActivity.kt
+├── data/
+│   └── FavoritesRepository.kt
 ├── navigation/
 │   └── AppNavGraph.kt
 ├── ui/
+│   ├── common/
+│   │   ├── PdfIntentActions.kt
+│   │   └── ToolUiComponents.kt
 │   ├── splash/SplashScreen.kt
 │   ├── home/
 │   │   ├── HomeScreen.kt
 │   │   └── components/
-│   │       ├── ToolGrid.kt
-│   │       └── PdfCard.kt
+│   │       ├── MoreToolsSheet.kt
+│   │       ├── PdfCard.kt
+│   │       └── ToolGrid.kt
 │   ├── files/FilesScreen.kt
 │   ├── search/SearchScreen.kt
 │   ├── settings/SettingsScreen.kt
+│   ├── scan/SmartScanScreen.kt
 │   ├── picker/
 │   │   ├── ImagePickerSheet.kt
 │   │   └── PreviewReorderScreen.kt
+│   ├── tools/
+│   │   ├── CompressPdfScreen.kt
+│   │   ├── DocxToPdfScreen.kt
+│   │   ├── MergePdfScreen.kt
+│   │   ├── PdfToJpgScreen.kt
+│   │   ├── SplitPdfScreen.kt
+│   │   └── TextToPdfScreen.kt
 │   └── theme/
 │       ├── Color.kt
 │       ├── Theme.kt
 │       └── Type.kt
 ├── viewmodel/
-│   ├── HomeViewModel.kt
-│   └── PickerViewModel.kt
+│   ├── MainViewModel.kt
+│   ├── PickerViewModel.kt
+│   └── ToolsViewModel.kt
 └── utils/
-    └── PdfConverter.kt
+    ├── DocumentEnhancer.kt
+    ├── DocxToPdfConverter.kt
+    ├── PdfConverter.kt
+    ├── PdfPageCanvasWriter.kt
+    ├── PdfStorageFolder.kt
+    ├── PdfThumbnailCache.kt
+    └── PdfToolkit.kt
 ```
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-### 🏠 Home & File Management
+### Home & File Management
 Browse your tools and recently created PDFs, search, share, rename, or delete.
 
 <p align="center">
@@ -94,7 +119,7 @@ Browse your tools and recently created PDFs, search, share, rename, or delete.
   <img src="screenshots/home_screen_3.jpg" width="30%" alt="Home Screen 3">
 </p>
 
-### 🖼️ Image Selection, Reorder & Generation
+### Image Selection, Reorder & Generation
 Pick images, preview them full-screen, drag to reorder pages, and generate your PDF.
 
 <p align="center">
@@ -107,7 +132,7 @@ Pick images, preview them full-screen, drag to reorder pages, and generate your 
   <img src="screenshots/generating_pdf.jpg" width="30%" alt="Generating PDF">
 </p>
 
-### ⚙️ Settings
+### Settings
 View app info and access the source code.
 
 <p align="center">
@@ -116,23 +141,26 @@ View app info and access the source code.
 
 ---
 
-## 🛠️ Build & Run
+## Build & Run
 
 ```bash
 # Clone
-git clone https://github.com/ACHRAF-YOUSSEF/kotlin-projects.git
-cd kotlin-projects/image-to-pdf
+git clone https://github.com/ACHRAF-YOUSSEF/imagetopdf.git
+cd imagetopdf
 
-# Build debug APK
+# Run unit tests and Android Lint
+./gradlew testDebugUnitTest lintDebug
+
+# Build debug or R8-minified release APK
 ./gradlew assembleDebug
+./gradlew assembleRelease
 
-# Install on connected device
+# Install debug build on a connected device
 ./gradlew installDebug
 ```
 
 ---
 
-## 📄 License
+## License
 
 This project is open-source and available under the [MIT License](LICENSE).
-
