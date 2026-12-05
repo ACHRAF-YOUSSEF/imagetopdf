@@ -60,6 +60,7 @@ import tech.youssefachraf.image_to_pdf.ui.theme.PrimaryText
 import tech.youssefachraf.image_to_pdf.ui.theme.SecondaryText
 import tech.youssefachraf.image_to_pdf.utils.PdfStorageFolder
 import tech.youssefachraf.image_to_pdf.viewmodel.HomeViewModel
+import tech.youssefachraf.image_to_pdf.utils.PdfFileInfo
 import tech.youssefachraf.image_to_pdf.viewmodel.PdfSortOrder
 
 private val filterTabs = listOf("All Files", "Recent", "Favorites")
@@ -68,6 +69,7 @@ private val filterTabs = listOf("All Files", "Recent", "Favorites")
 @Composable
 fun FilesScreen(
     homeViewModel: HomeViewModel,
+    onEditPdf: (PdfFileInfo) -> Unit,
     onNavigateBack: () -> Unit,
     onNavigateToSearch: () -> Unit,
 ) {
@@ -217,6 +219,7 @@ fun FilesScreen(
                             },
                             onDelete = { homeViewModel.deletePdf(pdf.uri) },
                             onOpen = { openPdf(context, pdf.uri) },
+                            onEdit = { onEditPdf(pdf) },
                             isFavorite = FavoritesRepository.isFavorite(pdf, uiState.favoriteUris),
                             onToggleFavorite = { homeViewModel.toggleFavorite(pdf.uri, pdf.name) },
                             appContext = context,

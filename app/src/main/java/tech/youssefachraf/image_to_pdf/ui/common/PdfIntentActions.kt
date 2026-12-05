@@ -62,6 +62,7 @@ fun formatPdfDate(millis: Long): String {
 
 fun formatFileSize(bytes: Long): String {
     return when {
+        bytes >= 1_000_000_000L -> String.format(Locale.US, "%.1f GB", bytes / 1_000_000_000.0)
         bytes >= 1_000_000L -> String.format(Locale.US, "%.1f MB", bytes / 1_000_000.0)
         bytes >= 1_000L -> String.format(Locale.US, "%d kB", bytes / 1_000L)
         else -> "$bytes B"

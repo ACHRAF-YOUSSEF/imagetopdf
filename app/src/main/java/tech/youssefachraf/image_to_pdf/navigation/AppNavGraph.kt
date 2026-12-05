@@ -1,8 +1,10 @@
 package tech.youssefachraf.image_to_pdf.navigation
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -18,11 +20,13 @@ import tech.youssefachraf.image_to_pdf.ui.settings.SettingsScreen
 import tech.youssefachraf.image_to_pdf.ui.splash.SplashScreen
 import tech.youssefachraf.image_to_pdf.ui.tools.CompressPdfScreen
 import tech.youssefachraf.image_to_pdf.ui.tools.DocxToPdfScreen
+import tech.youssefachraf.image_to_pdf.ui.tools.EditPdfScreen
 import tech.youssefachraf.image_to_pdf.ui.tools.MergePdfScreen
 import tech.youssefachraf.image_to_pdf.ui.tools.PdfToJpgScreen
 import tech.youssefachraf.image_to_pdf.ui.tools.SplitPdfScreen
 import tech.youssefachraf.image_to_pdf.ui.tools.TextToPdfScreen
 import tech.youssefachraf.image_to_pdf.utils.PdfStorageFolder
+import tech.youssefachraf.image_to_pdf.utils.PdfFileInfo
 import tech.youssefachraf.image_to_pdf.viewmodel.HomeViewModel
 import tech.youssefachraf.image_to_pdf.viewmodel.PickerViewModel
 import tech.youssefachraf.image_to_pdf.viewmodel.ToolsViewModel
@@ -41,6 +45,7 @@ object Routes {
     const val DOCX_TO_PDF = "docx_to_pdf"
     const val SPLIT_PDF = "split_pdf"
     const val TEXT_TO_PDF = "text_to_pdf"
+    const val EDIT_PDF = "edit_pdf"
 }
 
 @Composable
@@ -50,6 +55,9 @@ fun AppNavGraph(
     pickerViewModel: PickerViewModel = viewModel(),
     toolsViewModel: ToolsViewModel = viewModel(),
 ) {
+    val editPdf: (PdfFileInfo) -> Unit = { pdf ->
+        navController.navigate("${Routes.EDIT_PDF}/${Uri.encode(pdf.uri.toString())}/${Uri.encode(pdf.name)}")
+    }
     NavHost(navController = navController, startDestination = Routes.SPLASH) {
         composable(Routes.SPLASH) {
             SplashScreen(
@@ -64,6 +72,7 @@ fun AppNavGraph(
         composable(Routes.HOME) {
             HomeScreen(
                 homeViewModel = homeViewModel,
+                onEditPdf = editPdf,
                 pickerViewModel = pickerViewModel,
                 onNavigateToSearch = { navController.navigate(Routes.SEARCH) },
                 onNavigateToSettings = { navController.navigate(Routes.SETTINGS) },
@@ -153,6 +162,7 @@ fun AppNavGraph(
         composable(Routes.FILES) {
             FilesScreen(
                 homeViewModel = homeViewModel,
+                onEditPdf = editPdf,
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToSearch = { navController.navigate(Routes.SEARCH) },
             )
@@ -161,7 +171,22 @@ fun AppNavGraph(
         composable(Routes.SEARCH) {
             SearchScreen(
                 homeViewModel = homeViewModel,
+                onEditPdf = editPdf,
                 onNavigateBack = { navController.popBackStack() },
+            )
+        }
+
+        composable("${Routes.EDIT_PDF}/{uri}/{name}") { entry ->
+            val uri = entry.arguments?.getString("uri")?.toUri() ?: return@composable
+            val name = entry.arguments?.getString("name") ?: return@composable
+            EditPdfScreen(
+                uri = uri,
+                name = name,
+                onSaved = { pdf ->
+                    homeViewModel.insertPdfAtTop(pdf)
+                    navController.popBackStack()
+                },
+                onBack = { navController.popBackStack() },
             )
         }
 
