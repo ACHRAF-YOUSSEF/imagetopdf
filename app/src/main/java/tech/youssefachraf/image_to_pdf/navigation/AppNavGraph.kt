@@ -54,6 +54,7 @@ fun AppNavGraph(
     homeViewModel: HomeViewModel = viewModel(),
     pickerViewModel: PickerViewModel = viewModel(),
     toolsViewModel: ToolsViewModel = viewModel(),
+    onCheckForUpdates: () -> Unit = {},
 ) {
     val editPdf: (PdfFileInfo) -> Unit = { pdf ->
         navController.navigate("${Routes.EDIT_PDF}/${Uri.encode(pdf.uri.toString())}/${Uri.encode(pdf.name)}")
@@ -201,6 +202,7 @@ fun AppNavGraph(
             }
             SettingsScreen(
                 onNavigateBack = { navController.popBackStack() },
+                onCheckForUpdates = onCheckForUpdates,
                 linkedFolderLabel = uiState.linkedFolderLabel,
                 onSelectStorageFolder = {
                     folderLauncher.launch(PdfStorageFolder.buildInitialFolderUri())

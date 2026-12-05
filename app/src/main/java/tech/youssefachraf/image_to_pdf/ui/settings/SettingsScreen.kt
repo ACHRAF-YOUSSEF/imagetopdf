@@ -40,12 +40,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import tech.youssefachraf.image_to_pdf.BuildConfig
+import tech.youssefachraf.image_to_pdf.R
 import tech.youssefachraf.image_to_pdf.ui.theme.AccentBlue
 import tech.youssefachraf.image_to_pdf.ui.theme.DarkBackground
 import tech.youssefachraf.image_to_pdf.ui.theme.DarkCard
@@ -61,6 +63,7 @@ fun SettingsScreen(
     linkedFolderLabel: String? = null,
     onSelectStorageFolder: () -> Unit = {},
     onDisconnectStorageFolder: (() -> Unit)? = null,
+    onCheckForUpdates: () -> Unit = {},
 ) {
     val context = LocalContext.current
 
@@ -191,15 +194,9 @@ fun SettingsScreen(
 
                     SettingsItem(
                         icon = Icons.Default.NewReleases,
-                        title = "Latest Release",
-                        subtitle = "Check for updates",
-                        onClick = {
-                            val intent = Intent(
-                                Intent.ACTION_VIEW,
-                                "https://github.com/ACHRAF-YOUSSEF/imagetopdf/releases/latest".toUri()
-                            )
-                            context.startActivity(intent)
-                        },
+                        title = stringResource(R.string.update_title),
+                        subtitle = stringResource(R.string.update_settings_subtitle),
+                        onClick = onCheckForUpdates,
                     )
                 }
             }

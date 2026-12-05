@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_title">Check for updates</string>
+    <string name="update_settings_subtitle">Find the latest GitHub release</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_installed_version">Installed version: %1$s</string>
+    <string name="update_current">You’re running the latest version.</string>
+    <string name="update_check_failed">Couldn’t check GitHub for updates. Try again when you’re online.</string>
+    <string name="update_retry">Retry</string>
+    <string name="update_download">Download update</string>
+    <string name="update_downloading">Downloading version %1$s</string>
+    <string name="update_percent">%1$d%%</string>
+    <string name="update_download_failed">Couldn’t download or verify the update. Please try again.</string>
+    <string name="update_download_missing">The downloaded update is no longer available. Download it again.</string>
+    <string name="update_incompatible">This release can’t replace the installed app. Your current version and its data are still available.</string>
+    <string name="update_later">Later</string>
+    <string name="update_install">Install update</string>
+    <string name="update_allow_install">Open install settings</string>
+    <string name="update_permission">Allow Image to PDF to install updates in Android settings, then return here to continue.</string>
+    <string name="update_permission_failed">Couldn’t open Android install settings. Check your device’s install permissions.</string>
+    <string name="update_install_failed">Android couldn’t install the update. Your current version is still available.</string>
+    <string name="update_install_cancelled">Installation cancelled.</string>
+</resources>
